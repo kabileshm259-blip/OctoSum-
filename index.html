@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OctoSum - AI Text Summarizer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+</head>
+
+<body>
+    <!-- Background Bubbles -->
+    <div class="bubbles-container">
+        <div class="bubble-bg b-bg-1"></div>
+        <div class="bubble-bg b-bg-2"></div>
+        <div class="bubble-bg b-bg-3"></div>
+        <div class="bubble-bg b-bg-4"></div>
+        <div class="bubble-bg b-bg-5"></div>
+        <div class="bubble-bg b-bg-6"></div>
+        <div class="bubble-bg b-bg-7"></div>
+        <div class="bubble-bg b-bg-8"></div>
+        <div class="bubble-bg b-bg-9"></div>
+        <div class="bubble-bg b-bg-10"></div>
+    </div>
+
+    <!-- School of Fish -->
+    <div class="fish-school">
+        <!-- School 1 -->
+        <svg class="fish f1" viewBox="0 0 20 10">
+            <path d="M0,5 Q5,10 10,5 Q5,0 0,5 M10,5 L14,8 L14,2 Z" fill="#ff6b6b" />
+        </svg>
+        <svg class="fish f2" viewBox="0 0 20 10">
+            <path d="M0,5 Q5,10 10,5 Q5,0 0,5 M10,5 L14,8 L14,2 Z" fill="#ff9f43" />
+        </svg>
+        <svg class="fish f3" viewBox="0 0 20 10">
+            <path d="M0,5 Q5,10 10,5 Q5,0 0,5 M10,5 L14,8 L14,2 Z" fill="#ff6b6b" />
+        </svg>
+
+        <!-- School 2 -->
+        <svg class="fish f4" viewBox="0 0 20 10">
+            <path d="M0,5 Q5,10 10,5 Q5,0 0,5 M10,5 L14,8 L14,2 Z" fill="#5f27cd" />
+        </svg>
+        <svg class="fish f5" viewBox="0 0 20 10">
+            <path d="M0,5 Q5,10 10,5 Q5,0 0,5 M10,5 L14,8 L14,2 Z" fill="#54a0ff" />
+        </svg>
+
+        <!-- School 3 -->
+        <svg class="fish f6" viewBox="0 0 20 10">
+            <path d="M0,5 Q5,10 10,5 Q5,0 0,5 M10,5 L14,8 L14,2 Z" fill="#ff9f43" />
+        </svg>
+        <svg class="fish f7" viewBox="0 0 20 10">
+            <path d="M0,5 Q5,10 10,5 Q5,0 0,5 M10,5 L14,8 L14,2 Z" fill="#ff6b6b" />
+        </svg>
+        <svg class="fish f8" viewBox="0 0 20 10">
+            <path d="M0,5 Q5,10 10,5 Q5,0 0,5 M10,5 L14,8 L14,2 Z" fill="#54a0ff" />
+        </svg>
+    </div>
+
+
+    <!-- 1. Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="Assets/navbar-octopus-transparent.png" alt="OctoSum Mascot" class="navbar-icon">
+            <h1>OctoSum</h1>
+        </div>
+        <nav class="nav-links">
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#try-now" class="btn-outline">Try Now</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section class="hero">
+            <h2 class="hero-headline">Tentacles deep in your document.</h2>
+            <p class="hero-subtext">Eight brains. Zero patience for long documents.</p>
+
+            <!-- Hero Corner Decoration -->
+            <div class="hero-coral">
+                <svg class="coral-svg" viewBox="0 0 300 200" preserveAspectRatio="xMinYMax meet">
+                    <g class="coral-branch branch-1">
+                        <path d="M40,200 Q45,150 35,120 Q30,100 45,80 Q55,65 50,40" fill="none"
+                            stroke="var(--btn-primary)" stroke-width="12" stroke-linecap="round" opacity="0.4" />
+                        <path d="M45,130 Q65,110 60,85" fill="none" stroke="var(--btn-primary)" stroke-width="8"
+                            stroke-linecap="round" opacity="0.3" />
+                    </g>
+                    <g class="coral-branch branch-2">
+                        <path d="M80,200 Q75,140 85,110 Q95,80 80,50" fill="none" stroke="#ff8080" stroke-width="14"
+                            stroke-linecap="round" opacity="0.3" />
+                    </g>
+                    <circle class="bubble b1" cx="60" cy="150" r="3" fill="white" opacity="0.2" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- 3. Main Input Section -->
+        <section class="input-section" id="try-now">
+            <div class="card input-card">
+
+                <img src="Assets/octopus-transparent.png" alt="Octopus Mascot" class="main-card-octopus">
+
+                <textarea placeholder="" class="text-input" id="main-textarea"></textarea>
+
+                <div class="controls">
+                    <div class="control-row">
+                        <label>Summary Style</label>
+                        <div class="button-group" id="style-buttons">
+                            <button class="active">Paragraph</button>
+                            <button>Bullet Points</button>
+                            <button>Numbered List</button>
+                        </div>
+                    </div>
+
+                    <div class="control-row">
+                        <label>Summary Length</label>
+                        <div class="button-group" id="length-buttons">
+                            <button class="active">Short</button>
+                            <button>Medium</button>
+                            <button>Detailed</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upload-area">
+                    <input type="file" id="pdf-upload" accept=".pdf" style="display: none;">
+                    <p id="upload-label">Or upload a PDF document (Max 5MB)</p>
+                    <button class="btn-secondary" id="trigger-upload-btn">
+                        <span class="icon">📄</span> Upload PDF
+                    </button>
+                    <p id="pdf-file-name"
+                        style="margin-top: 0.5rem; font-weight: 500; color: var(--btn-primary); display: none;"></p>
+                </div>
+
+                <div class="action-row">
+                    <button class="btn-large" id="summarize-btn">
+                        <svg class="spinner" id="loading-spinner" viewBox="0 0 50 50" style="display: none;">
+                            <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                        </svg>
+                        <span id="btn-text">Summarize This Beast</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Output Section -->
+        <section class="output-section" id="output-section" style="display: none;">
+            <div class="card output-card fade-in">
+                <div class="output-header">
+                    <h3>Octo Summary</h3>
+                    <button class="btn-icon" id="copy-btn" title="Copy to clipboard" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="output-content">
+                    <p class="summary-intro" id="summary-intro-msg">🐙 The octopus did the reading.<br>You're welcome.
+                    </p>
+                    <ul class="summary-list" id="summary-results">
+                        <!-- results will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Features Section -->
+        <section class="features" id="features">
+            <div class="feature-card">
+                <img src="Assets/pdf-icon.png" alt="PDF Summaries Icon" class="feature-image">
+                <h3>PDF Summaries</h3>
+                <p>Feed a PDF to the octopus. It's hungry.</p>
+            </div>
+            <div class="feature-card">
+                <img src="Assets/bullet-icon.png" alt="Bullet Summaries Icon" class="feature-image">
+                <h3>Bullet Summaries</h3>
+                <p>Only the important bits survive.</p>
+            </div>
+            <div class="feature-card">
+                <img src="Assets/paragraph-icon.png" alt="Paragraph Summaries Icon" class="feature-image">
+                <h3>Paragraph Summaries</h3>
+                <p>Your essay &mdash; compressed.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">OctoSum</div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Coral reef SVG decoration -->
+    <svg class="coral-svg" viewBox="0 0 300 200" preserveAspectRatio="xMinYMax meet">
+        <!-- Main coral cluster -->
+        <g class="coral-branch branch-1">
+            <path d="M40,200 Q45,150 35,120 Q30,100 45,80 Q55,65 50,40" fill="none" stroke="var(--btn-primary)"
+                stroke-width="12" stroke-linecap="round" opacity="0.8" />
+            <path d="M45,130 Q65,110 60,85" fill="none" stroke="var(--btn-primary)" stroke-width="8"
+                stroke-linecap="round" opacity="0.6" />
+        </g>
+        <g class="coral-branch branch-2">
+            <path d="M80,200 Q75,140 85,110 Q95,80 80,50" fill="none" stroke="#ff8080" stroke-width="14"
+                stroke-linecap="round" opacity="0.7" />
+            <path d="M85,120 Q110,100 100,70" fill="none" stroke="#ff8080" stroke-width="10" stroke-linecap="round"
+                opacity="0.5" />
+        </g>
+        <g class="coral-branch branch-3">
+            <path d="M120,200 Q130,160 115,130 Q105,100 125,75" fill="none" stroke="var(--btn-primary)"
+                stroke-width="10" stroke-linecap="round" opacity="0.9" />
+        </g>
+        <g class="coral-branch branch-4">
+            <path d="M160,200 Q150,150 165,120 Q175,90 160,60" fill="none" stroke="#ffa3a3" stroke-width="12"
+                stroke-linecap="round" opacity="0.6" />
+            <path d="M155,140 Q135,120 140,95" fill="none" stroke="#ffa3a3" stroke-width="8" stroke-linecap="round"
+                opacity="0.4" />
+        </g>
+
+        <!-- Bubbles -->
+        <circle class="bubble b1" cx="60" cy="150" r="3" fill="white" opacity="0.4" />
+        <circle class="bubble b2" cx="100" cy="110" r="2" fill="white" opacity="0.3" />
+        <circle class="bubble b3" cx="140" cy="130" r="4" fill="white" opacity="0.2" />
+    </svg>
+
+    <!-- Coral reef SVG decoration (Mirrored Right) -->
+    <svg class="coral-svg mirrored-right" viewBox="0 0 300 200" preserveAspectRatio="xMinYMax meet">
+        <!-- Main coral cluster -->
+        <g class="coral-branch branch-1">
+            <path d="M40,200 Q45,150 35,120 Q30,100 45,80 Q55,65 50,40" fill="none" stroke="var(--btn-primary)"
+                stroke-width="12" stroke-linecap="round" opacity="0.8" />
+            <path d="M45,130 Q65,110 60,85" fill="none" stroke="var(--btn-primary)" stroke-width="8"
+                stroke-linecap="round" opacity="0.6" />
+        </g>
+        <g class="coral-branch branch-2">
+            <path d="M80,200 Q75,140 85,110 Q95,80 80,50" fill="none" stroke="#ff8080" stroke-width="14"
+                stroke-linecap="round" opacity="0.7" />
+            <path d="M85,120 Q110,100 100,70" fill="none" stroke="#ff8080" stroke-width="10" stroke-linecap="round"
+                opacity="0.5" />
+        </g>
+        <g class="coral-branch branch-3">
+            <path d="M120,200 Q130,160 115,130 Q105,100 125,75" fill="none" stroke="var(--btn-primary)"
+                stroke-width="10" stroke-linecap="round" opacity="0.9" />
+        </g>
+
+        <!-- Bubbles -->
+        <circle class="bubble b1" cx="60" cy="150" r="3" fill="white" opacity="0.4" />
+        <circle class="bubble b2" cx="100" cy="110" r="2" fill="white" opacity="0.3" />
+    </svg>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
