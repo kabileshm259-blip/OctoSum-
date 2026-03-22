@@ -18,7 +18,7 @@ const upload = multer({ storage: multer.memoryStorage() });
 app.use(cors());
 app.use(express.json());
 app.use(express.static('.')); // Serve root (index.html, script.js, styles.css)
-app.use('/Assets', express.static('Assets')); // Serve Assets folder
+app.use('/assets', express.static('assets')); // Serve Assets folder
 
 // Add request logging
 app.use((req, res, next) => {
