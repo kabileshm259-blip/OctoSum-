@@ -1,9 +1,9 @@
-// ==========================================
-// 🔑 YOUR API KEY HERE
-// ==========================================
-const GEMINI_API_KEY = "AIzaSyAP8YScx9albddrVxRYIqle2g0zPjT9sXE";
-
 document.addEventListener("DOMContentLoaded", () => {
+    // 0. Check for protocol (file:// vs http://)
+    if (window.location.protocol === 'file:') {
+        showError("🐙 <strong>Protocol Error:</strong> You are opening OctoSum as a file.<br><br>Please run the server and access it via <a href='http://localhost:3000' style='color: white; text-decoration: underline;'>http://localhost:3000</a> toreach the ocean.");
+    }
+
     // 1. Rotating placeholder text
     const textArea = document.getElementById("main-textarea");
 
@@ -81,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     let loadingInterval;
+    let loadingTimeout;
     const outputCard = document.querySelector('.output-card');
 
     // Add logic to toggle active states for style and length buttons
@@ -109,6 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function showError(message) {
         // Reset loading state if active
         clearInterval(loadingInterval);
+        clearTimeout(loadingTimeout);
         summarizeBtn.style.color = "";
         summarizeBtn.disabled = false;
         summarizeBtn.classList.remove('loading-state');
@@ -217,21 +219,13 @@ document.addEventListener("DOMContentLoaded", () => {
         loadingInterval = setInterval(() => {
             summarizeBtn.style.color = "transparent";
 
-            setTimeout(() => {
+            loadingTimeout = setTimeout(() => {
                 loadingIndex = (loadingIndex + 1) % loadingMessages.length;
                 btnTextSpan.textContent = loadingMessages[loadingIndex];
                 summarizeBtn.style.color = "var(--btn-text)";
             }, 300); // 300ms allows the 'color' transition to finish fading out
         }, 1500); // Rotate loading message quickly
 
-        // API Key is now handled securely by the backend.
-        /*
-        if (!GEMINI_API_KEY) {
-            showError("🐙 The Octopus needs to be fed an API Key.");
-            summaryResults.innerHTML = `<li>Looks like you are missing your Gemini API key! Please open <code>script.js</code> and paste your key at the top of the file to enable the summarizer.</li>`;
-            return;
-        }
-        */
 
         // Fetch from actual backend
         try {
@@ -252,13 +246,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 formData.append('style', activeStyle);
                 formData.append('length', activeLength);
 
-                response = await fetch('http://localhost:3000/summarize-pdf', {
+                response = await fetch('/summarize-pdf', {
                     method: 'POST',
                     body: formData
                 });
             } else {
                 // 2. Send plain text to backend
-                response = await fetch('http://localhost:3000/summarize', {
+                response = await fetch('/summarize', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -286,6 +280,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             clearInterval(loadingInterval);
+            clearTimeout(loadingTimeout);
             summarizeBtn.style.color = ""; // reset inline color
             summarizeBtn.disabled = false;
             summarizeBtn.classList.remove('loading-state');
@@ -302,10 +297,20 @@ document.addEventListener("DOMContentLoaded", () => {
             summaryIntroMsg.style.color = "var(--text-main)";
             copyBtn.style.display = "flex"; // Show copy button for successful result
 
-            // Clean up old results and render AI summary (Handling formatting playfully)
-            // If the output naturally has newlines, replace them with styled elements or <br>s
-            const formattedSummary = aiSummary.replace(/\n\n/g, '<br><br>').replace(/\*\*/g, '');
-            summaryResults.innerHTML = `<li>${formattedSummary}</li>`;
+            // Clean up old results and render AI summary
+            // We split by newlines and wrap each meaningful line in an <li>
+            // This handles bullet points and paragraphs more gracefully
+            const summaryLines = aiSummary.split('\n').filter(line => line.trim().length > 0);
+            const formattedHTML = summaryLines.map(line => {
+                // Remove Markdown bolding and leading dashes/stars if they exist
+                let cleanLine = line.replace(/\*\*/g, '').trim();
+                if (cleanLine.startsWith('- ') || cleanLine.startsWith('* ')) {
+                    cleanLine = cleanLine.substring(2);
+                }
+                return `<li>${cleanLine}</li>`;
+            }).join('');
+
+            summaryResults.innerHTML = formattedHTML;
 
             // Clear out selection so they can do another document
             if (selectedPdfFile) {
@@ -318,10 +323,11 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         } catch (error) {
+            console.error("OctoSum Error Catch:", error);
             let errorMsg = error.message;
 
             if (errorMsg === "Failed to fetch" || errorMsg.includes("NetworkError")) {
-                showError("🐙 I can't reach the ocean right now. Check your connection.");
+                showError("🐙 I can't reach the ocean right now. Check your connection or ensure the server is running on port 3000.");
             } else if (errorMsg.includes("429") || errorMsg.includes("quota")) {
                 showError("🐙 The octopus is tired! Quota exceeded. Please try again later.");
             } else {

@@ -20,6 +20,12 @@ app.use(express.json());
 app.use(express.static('.')); // Serve root (index.html, script.js, styles.css)
 app.use('/Assets', express.static('Assets')); // Serve Assets folder
 
+// Add request logging
+app.use((req, res, next) => {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+    next();
+});
+
 // Routes
 app.post('/summarize', async (req, res) => {
     const { text, style, length } = req.body;
@@ -31,7 +37,7 @@ app.post('/summarize', async (req, res) => {
     try {
         const prompt = `Summarize the following text.\n\nFormat: ${style || 'Paragraph'}\n\nLength: ${length || 'Medium'}\n\nText:\n${text}`;
 
-        const model = ai.getGenerativeModel({ model: "gemini-flash-latest" });
+        const model = ai.getGenerativeModel({ model: "gemini-2.5-flash" });
         const result = await model.generateContent(prompt);
         const response = await result.response;
         const textResponse = response.text();
@@ -63,7 +69,7 @@ app.post('/summarize-pdf', upload.single('pdf'), async (req, res) => {
 
         const prompt = `Summarize the following text.\n\nFormat: ${style || 'Paragraph'}\n\nLength: ${length || 'Medium'}\n\nText:\n${text}`;
 
-        const model = ai.getGenerativeModel({ model: "gemini-flash-latest" });
+        const model = ai.getGenerativeModel({ model: "gemini-2.5-flash" });
         const result = await model.generateContent(prompt);
         const response = await result.response;
         const textResponse = response.text();
